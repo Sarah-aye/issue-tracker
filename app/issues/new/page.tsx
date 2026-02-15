@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, TextField, Callout, Text } from "@radix-ui/themes";
+import { Button, TextField, Callout, Text, Spinner } from "@radix-ui/themes";
 // import SimpleMDE from "react-simplemde-editor";
 import "easymde/dist/easymde.min.css";
 import dynamic from "next/dynamic";
@@ -31,6 +31,7 @@ const NewIssuePage = () => {
     resolver: zodResolver(createIssueSchemaValidation),
   });
   const [error, setError] = useState("");
+  const [isSbumitting, setIsSubmitting] = useState(false);
 
   return (
     <div className="max-w-xl">
@@ -43,9 +44,11 @@ const NewIssuePage = () => {
         className=" space-y-3 "
         onSubmit={handleSubmit(async (data) => {
           try {
+            setIsSubmitting(true);
             await axios.post("/api/issues", data);
             router.push("/issues");
           } catch (error) {
+            setIsSubmitting(false);
             // console.error(error);
             setError("Something unexpected happened");
           }
@@ -64,7 +67,10 @@ const NewIssuePage = () => {
         />
         <ErrorMessage>{errors.description?.message}</ErrorMessage>
 
-        <Button type="submit">Create New Issue</Button>
+        <Button type="submit" disabled={isSbumitting}>
+          Create New Issue
+          {isSbumitting && <Spinner />}
+        </Button>
       </form>
     </div>
   );
