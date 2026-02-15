@@ -4,8 +4,8 @@ import { z } from "zod";
 import prisma from "@/prisma/client";
 
 const createIssueSchemaValidation = z.object({
-  title: z.string().min(1).max(255),
-  description: z.string().min(1),
+  title: z.string().min(1, "This field is required").max(255),
+  description: z.string().min(1, "This field is required"),
 });
 
 export async function POST(req: NextRequest) {
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const validatedIssue = createIssueSchemaValidation.safeParse(body);
 
   if (!validatedIssue.success)
-    return NextResponse.json(validatedIssue.error.errors, { status: 400 });
+    return NextResponse.json(validatedIssue.error.format(), { status: 400 });
 
   const newIssue = await prisma.issue.create({
     data: { title: body.title, description: body.description },
