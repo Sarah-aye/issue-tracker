@@ -3,9 +3,11 @@ import prisma from "@/prisma/client";
 import { Button, Table } from "@radix-ui/themes";
 import Link from "next/link";
 import StatusIssueBadge from "../components/statusIssueBadge";
+import delay from "delay";
 
 const issuesPage = async () => {
   const issues = await prisma.issue.findMany();
+  await delay(2000);
   return (
     <div className="text-zinc-900">
       <div className="mb-4">
