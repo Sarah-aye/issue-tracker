@@ -1,6 +1,10 @@
 import React from "react";
 import prisma from "@/prisma/client";
 import { notFound } from "next/navigation";
+import { Card, Heading, Text, Flex } from "@radix-ui/themes";
+import StatusIssueBadge from "@/app/components/statusIssueBadge";
+import ReactMarkdown from "react-markdown";
+import { Suspense } from "react";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -23,10 +27,18 @@ const IssueDetailPage = async ({ params }: props) => {
   if (!issue) notFound();
   return (
     <div>
-      <p>{issue.id}</p>
-      <p>{issue.title}</p>
-      <p>{issue.description}</p>
-      <p>{issue.createdAt.toDateString()}</p>
+      <Heading>{issue.title}</Heading>
+      <Flex className="space-x-3" my="2">
+        <StatusIssueBadge status={issue.status} />
+        <Text>{issue.createdAt.toDateString()}</Text>
+      </Flex>
+
+      {/* without the suspense wrapper, ReactMarkdown generates a async error */}
+      <Card className="prose" mt="4">
+        <Suspense>
+          <ReactMarkdown>{issue.description}</ReactMarkdown>
+        </Suspense>
+      </Card>
     </div>
   );
 };
