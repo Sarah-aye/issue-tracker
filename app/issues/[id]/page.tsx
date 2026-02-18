@@ -5,6 +5,7 @@ import { Card, Heading, Text, Flex } from "@radix-ui/themes";
 import StatusIssueBadge from "@/app/components/statusIssueBadge";
 import ReactMarkdown from "react-markdown";
 import { Suspense } from "react";
+import delay from "delay";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -25,6 +26,7 @@ const IssueDetailPage = async ({ params }: props) => {
   });
 
   if (!issue) notFound();
+  await delay(2000);
   return (
     <div>
       <Heading>{issue.title}</Heading>
