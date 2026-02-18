@@ -1,6 +1,7 @@
 import React from "react";
 import prisma from "@/prisma/client";
 import { Button, Table } from "@radix-ui/themes";
+import CustomLink from "../components/link";
 import Link from "next/link";
 import StatusIssueBadge from "../components/statusIssueBadge";
 import delay from "delay";
@@ -32,7 +33,9 @@ const issuesPage = async () => {
           {issues.map((issue) => (
             <Table.Row key={issue.id}>
               <Table.Cell>
-                <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
+                <CustomLink href={`/issues/${issue.id}`}>
+                  {issue.title}
+                </CustomLink>
 
                 <div className="block md:hidden">
                   <StatusIssueBadge status={issue.status}></StatusIssueBadge>
