@@ -1,6 +1,6 @@
 import { Table } from "@radix-ui/themes";
 import React from "react";
-import StatusIssueBadge from "../components/statusIssueBadge";
+
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import IssuesActions from "./issuesActions";
