@@ -1,9 +1,6 @@
-import StatusIssueBadge from "@/app/components/statusIssueBadge";
-import { Box, Flex, Card } from "@radix-ui/themes";
+import { Skeleton } from "@/app/components";
+import { Box, Card, Flex } from "@radix-ui/themes";
 import { Suspense } from "react";
-
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
 
 // to import all missing dependencies = ctrl+.
 const IssueDetailLoadingPage = () => {

@@ -1,10 +1,8 @@
-import React from "react";
+import { CustomLink, StatusIssueBadge } from "@/app/components/";
 import prisma from "@/prisma/client";
 import { Button, Table } from "@radix-ui/themes";
-import CustomLink from "../components/link";
-import Link from "next/link";
-import StatusIssueBadge from "../components/statusIssueBadge";
 import delay from "delay";
+import Link from "next/link";
 import { Suspense } from "react";
 
 const issuesPage = async () => {
