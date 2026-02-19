@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import { Pencil2Icon } from "@radix-ui/react-icons";
 import Link from "next/link";
+import EditIssueButton from "./EditIssueButton";
+import IssueDetails from "./IssueDetails";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -30,24 +32,13 @@ const IssueDetailPage = async ({ params }: props) => {
   await delay(2000);
   return (
     <Grid columns={{ initial: "1", md: "2" }} gap="5">
+      {/* without the suspense wrapper, ReactMarkdown generates a async error */}
       <Suspense>
         <Box>
-          <Heading>{issue.title}</Heading>
-          <Flex className="space-x-3" my="2">
-            <StatusIssueBadge status={issue.status} />
-            <Text>{issue.createdAt.toDateString()}</Text>
-          </Flex>
-
-          {/* without the suspense wrapper, ReactMarkdown generates a async error */}
-          <Card className="prose" mt="4">
-            <ReactMarkdown>{issue.description}</ReactMarkdown>
-          </Card>
+          <IssueDetails issue={issue} />
         </Box>
         <Box>
-          <Button>
-            <Pencil2Icon />
-            <Link href={`/issues/${issue.id}/edit`}>Edit Issue</Link>
-          </Button>
+          <EditIssueButton issueId={issue.id} />
         </Box>
       </Suspense>
     </Grid>
