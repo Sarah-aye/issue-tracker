@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Theme, ThemePanel } from "@radix-ui/themes";
+import { Container, Theme, ThemePanel } from "@radix-ui/themes";
 import "./theme-config.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -25,8 +25,9 @@ export default function RootLayout({
       <body className={inter.variable}>
         <Theme accentColor="violet" radius="full" scaling="110%">
           <Navbar />
-          <main className="p-5">{children}</main>
-          {/* <ThemePanel /> */}
+          <main className="p-5">
+            <Container>{children}</Container>
+          </main>
         </Theme>
       </body>
     </html>

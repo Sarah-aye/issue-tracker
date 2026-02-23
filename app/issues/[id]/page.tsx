@@ -9,6 +9,7 @@ import { Pencil2Icon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
+import DeleteIssueButton from "./deleteIssueButton";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -31,14 +32,17 @@ const IssueDetailPage = async ({ params }: props) => {
   if (!issue) notFound();
   await delay(2000);
   return (
-    <Grid columns={{ initial: "1", md: "2" }} gap="5">
+    <Grid columns={{ initial: "1", sm: "5" }} gap="5">
       {/* without the suspense wrapper, ReactMarkdown generates a async error */}
       <Suspense>
-        <Box>
+        <Box className="md:col-span-4">
           <IssueDetails issue={issue} />
         </Box>
         <Box>
-          <EditIssueButton issueId={issue.id} />
+          <Flex direction="column" gap="5">
+            <EditIssueButton issueId={issue.id} />
+            <DeleteIssueButton issueId={issue.id} />
+          </Flex>
         </Box>
       </Suspense>
     </Grid>
