@@ -4,9 +4,10 @@ import Link from "next/link";
 export default function Home() {
   return (
     <div className="text-zinc-900">
-      <Button>
+      {/* <Button>
         <Link href="/issues/new">New Issue</Link>
-      </Button>
+      </Button> */}
+      Home Page
     </div>
   );
 }
