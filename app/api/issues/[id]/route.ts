@@ -33,3 +33,27 @@ export async function PATCH(
   });
   return NextResponse.json(updatedIssue, { status: 200 });
 }
+
+export async function DELETE(
+  req: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{ id: string }>;
+  },
+) {
+  const { id } = await params;
+  const issueId = parseInt(id);
+
+  const issue = await prisma.issue.findUnique({
+    where: {
+      id: issueId,
+    },
+  });
+  if (!issue)
+    return NextResponse.json({ error: "Invalid issue" }, { status: 404 });
+  await prisma.issue.delete({
+    where: { id: issue.id },
+  });
+  return NextResponse.json({});
+}
