@@ -1,5 +1,6 @@
 import { createIssueSchemaValidation } from "@/app/validationSchemas";
 import prisma from "@/prisma/client";
+import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(
@@ -10,6 +11,8 @@ export async function PATCH(
     params: Promise<{ id: string }>;
   },
 ) {
+  const session = await getServerSession();
+  if (!session) return NextResponse.json({}, { status: 401 });
   const { id } = await params;
   const issueId = parseInt(id);
   const body = await req.json();
@@ -42,6 +45,8 @@ export async function DELETE(
     params: Promise<{ id: string }>;
   },
 ) {
+  const session = await getServerSession();
+  if (!session) return NextResponse.json({}, { status: 401 });
   const { id } = await params;
   const issueId = parseInt(id);
 

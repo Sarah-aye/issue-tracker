@@ -10,6 +10,8 @@ import Link from "next/link";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
 import DeleteIssueButton from "./deleteIssueButton";
+import { getServerSession } from "next-auth";
+import authOptions from "@/app/auth/authOptions";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -31,6 +33,8 @@ const IssueDetailPage = async ({ params }: props) => {
 
   if (!issue) notFound();
   await delay(2000);
+
+  const session = await getServerSession(authOptions);
   return (
     <Grid columns={{ initial: "1", sm: "5" }} gap="5">
       {/* without the suspense wrapper, ReactMarkdown generates a async error */}
@@ -38,12 +42,14 @@ const IssueDetailPage = async ({ params }: props) => {
         <Box className="md:col-span-4">
           <IssueDetails issue={issue} />
         </Box>
-        <Box>
-          <Flex direction="column" gap="5">
-            <EditIssueButton issueId={issue.id} />
-            <DeleteIssueButton issueId={issue.id} />
-          </Flex>
-        </Box>
+        {session && (
+          <Box>
+            <Flex direction="column" gap="5">
+              <EditIssueButton issueId={issue.id} />
+              <DeleteIssueButton issueId={issue.id} />
+            </Flex>
+          </Box>
+        )}
       </Suspense>
     </Grid>
   );

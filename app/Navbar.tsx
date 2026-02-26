@@ -65,7 +65,7 @@ const AuthStatus = () => {
 
   if (status === "loading") return <Skeleton width="3rem" />;
   if (status === "unauthenticated")
-    return <Link href="/api/auth/signout">Logout</Link>;
+    return <Link href="/api/auth/signin">SignIn</Link>;
 
   return (
     <Box>
@@ -83,7 +83,9 @@ const AuthStatus = () => {
           <DropdownMenu.Label>
             <Text size="2">{session!.user!.name}</Text>
           </DropdownMenu.Label>
-          <DropdownMenu.Item></DropdownMenu.Item>
+          <DropdownMenu.Item>
+            <Link href="/api/auth/signout">Logout</Link>
+          </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </Box>
