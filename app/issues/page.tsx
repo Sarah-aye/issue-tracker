@@ -5,6 +5,8 @@ import delay from "delay";
 import Link from "next/link";
 import { Suspense } from "react";
 
+console.log(process.env.DATABASE_URL);
+
 const issuesPage = async () => {
   const issues = await prisma.issue.findMany();
   await delay(2000);
