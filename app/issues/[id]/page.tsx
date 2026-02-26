@@ -12,6 +12,7 @@ import IssueDetails from "./IssueDetails";
 import DeleteIssueButton from "./deleteIssueButton";
 import { getServerSession } from "next-auth";
 import authOptions from "@/app/auth/authOptions";
+import AsigneeSelect from "./AsigneeSelect";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -45,6 +46,7 @@ const IssueDetailPage = async ({ params }: props) => {
         {session && (
           <Box>
             <Flex direction="column" gap="5">
+              <AsigneeSelect />
               <EditIssueButton issueId={issue.id} />
               <DeleteIssueButton issueId={issue.id} />
             </Flex>
