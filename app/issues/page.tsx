@@ -11,14 +11,14 @@ const issuesPage = async () => {
   const issues = await prisma.issue.findMany();
   await delay(2000);
   return (
-    <div className="text-zinc-900">
-      <div className="mb-4">
-        <Button>
-          <Link href="/issues/new">New Issue</Link>
-        </Button>
-      </div>
+    <Suspense>
+      <div className="text-zinc-900">
+        <div className="mb-4">
+          <Button>
+            <Link href="/issues/new">New Issue</Link>
+          </Button>
+        </div>
 
-      <Suspense>
         <Table.Root variant="surface">
           <Table.Header>
             <Table.Row>
@@ -54,8 +54,8 @@ const issuesPage = async () => {
             ))}
           </Table.Body>
         </Table.Root>
-      </Suspense>
-    </div>
+      </div>
+    </Suspense>
   );
 };
 export const dynamic = "force-dynamic";
