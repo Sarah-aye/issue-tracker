@@ -9,7 +9,7 @@ console.log(process.env.DATABASE_URL);
 
 const issuesPage = async () => {
   const issues = await prisma.issue.findMany();
-  await delay(2000);
+  // await delay(2000);
   return (
     <Suspense>
       <div className="text-zinc-900">

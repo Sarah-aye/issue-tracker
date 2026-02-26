@@ -54,15 +54,16 @@ const Navbar = () => {
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger>
                   <Avatar
-                    src={session.user?.image!}
+                    src={session.user!.image!}
                     fallback="?"
                     size="2"
                     className="cursor-pointer"
+                    referrerPolicy="no-referrer"
                   />
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Content>
                   <DropdownMenu.Label>
-                    <Text size="2">{session.user?.name}</Text>
+                    <Text size="2">{session.user!.name}</Text>
                   </DropdownMenu.Label>
                   <DropdownMenu.Item>
                     <Link href="/api/auth/signout">Logout</Link>
