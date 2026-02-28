@@ -8,7 +8,7 @@ import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
 
 const AsigneeSelect = ({ issue }: { issue: Issue }) => {
-  const { data: users, error, isLoading } = userQuery;
+  const { data: users, error, isLoading } = useUsers();
   if (error) return null;
   if (isLoading) return <Skeleton />;
 
@@ -47,10 +47,11 @@ const AsigneeSelect = ({ issue }: { issue: Issue }) => {
   );
 };
 
-const userQuery = useQuery<User[]>({
-  queryKey: ["users"],
-  queryFn: () => axios.get("/api/users").then((res) => res.data),
-  staleTime: 60 * 1000, //60 seconds
-  retry: 3, // the api will fetch the data 3 times incase of an error before it returns null
-});
+const useUsers = () =>
+  useQuery<User[]>({
+    queryKey: ["users"],
+    queryFn: () => axios.get("/api/users").then((res) => res.data),
+    staleTime: 60 * 1000, //60 seconds
+    retry: 3, // the api will fetch the data 3 times incase of an error before it returns null
+  });
 export default AsigneeSelect;
