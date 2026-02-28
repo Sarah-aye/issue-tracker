@@ -1,7 +1,7 @@
 import { Skeleton } from "@/app/components";
 import { Table } from "@radix-ui/themes";
 
-import IssuesActions from "./issuesActions";
+import IssuesActions from "./list/issuesActions";
 
 const LoadingIssuesPage = () => {
   const issues = [1, 2, 3, 4, 5];

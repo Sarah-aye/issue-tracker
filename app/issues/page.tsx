@@ -4,13 +4,31 @@ import { Button, Table } from "@radix-ui/themes";
 import delay from "delay";
 import Link from "next/link";
 import { Suspense } from "react";
-import IssuesActions from "./issuesActions";
+import IssuesActions from "./list/issuesActions";
+import { Status } from "@prisma/client";
 
 // console.log(process.env.DATABASE_URL);
 
-const issuesPage = async () => {
-  const issues = await prisma.issue.findMany();
-  // await delay(2000);
+interface Props {
+  searchParams: { status?: Status };
+}
+
+const issuesPage = async ({ searchParams }: Props) => {
+  //never forget to await searchParams because it returns a promise
+  const params = await searchParams;
+
+  // do not send to the backend anything that is not a valid prisma/client status
+  const validStatuses = Object.values(Status);
+
+  const status = validStatuses.includes(params.status as Status)
+    ? (params.status as Status)
+    : undefined;
+  const issues = await prisma.issue.findMany({
+    where: {
+      status,
+    },
+  });
+
   return (
     <Suspense>
       <IssuesActions />

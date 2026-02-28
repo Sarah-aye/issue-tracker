@@ -39,7 +39,7 @@ const NavLinks = () => {
 
   const links = [
     { label: "Dashboard", href: "/" },
-    { label: "Issues", href: "/issues" },
+    { label: "Issues", href: "/issues/" },
   ];
   return (
     <ul className="flex space-x-6">

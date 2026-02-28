@@ -1,7 +1,7 @@
 import { Button, Flex } from "@radix-ui/themes";
 import Link from "next/link";
 import React from "react";
-import IssueStatusFilter from "./list/issueStatusFilter";
+import IssueStatusFilter from "./issueStatusFilter";
 
 const IssuesActions = () => {
   return (
