@@ -19,18 +19,6 @@ const issuesPage = async ({ searchParams }: Props) => {
   //never forget to await searchParams because it returns a promise
   const params = await searchParams;
 
-  // do not send to the backend anything that is not a valid prisma/client status
-  const validStatuses = Object.values(Status);
-
-  const status = validStatuses.includes(params.status as Status)
-    ? (params.status as Status)
-    : undefined;
-  const issues = await prisma.issue.findMany({
-    where: {
-      status,
-    },
-  });
-
   const columns: { label: string; value: keyof Issue; className?: string }[] = [
     { label: "Issue", value: "title" },
     { label: "Status", value: "status", className: "hidden md:table-cell" },
@@ -40,7 +28,25 @@ const issuesPage = async ({ searchParams }: Props) => {
       className: "hidden md:table-cell",
     },
   ];
-  columns.map((column) => console.log(column.label));
+
+  // do not send to the backend anything that is not a valid prisma/client status
+  const validStatuses = Object.values(Status);
+
+  const status = validStatuses.includes(params.status as Status)
+    ? (params.status as Status)
+    : undefined;
+
+  const orderBy = columns.map((column) => column.value).includes(params.orderBy)
+    ? { [params.orderBy]: "asc" }
+    : undefined;
+  const issues = await prisma.issue.findMany({
+    where: {
+      status,
+    },
+    orderBy,
+  });
+
+  // columns.map((column) => console.log(column.label));
 
   return (
     <Suspense>
