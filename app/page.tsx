@@ -1,6 +1,7 @@
 import { Button } from "@radix-ui/themes";
 import Link from "next/link";
 import Pagination from "./components/pagination";
+import LatestIssues from "./LatestIssues";
 
 export default async function Home({
   searchParams,
@@ -9,10 +10,11 @@ export default async function Home({
 }) {
   const params = await searchParams;
   return (
-    <Pagination
-      itemCount={100}
-      pageSize={10}
-      currentPage={parseInt(params.page)}
-    ></Pagination>
+    <LatestIssues />
+    // <Pagination
+    //   itemCount={100}
+    //   pageSize={10}
+    //   currentPage={parseInt(params.page)}
+    // ></Pagination>
   );
 }
