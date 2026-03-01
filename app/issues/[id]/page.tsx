@@ -33,7 +33,7 @@ const IssueDetailPage = async ({ params }: props) => {
   });
 
   if (!issue) notFound();
-  await delay(2000);
+  // await delay(2000);
 
   const session = await getServerSession(authOptions);
   return (

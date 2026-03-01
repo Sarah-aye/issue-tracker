@@ -8,11 +8,16 @@ import IssuesActions from "./list/issuesActions";
 import { Issue, Status } from "@prisma/client";
 import NextLink from "next/link";
 import { ArrowUpIcon } from "@radix-ui/react-icons";
+import Pagination from "../components/pagination";
 
 // console.log(process.env.DATABASE_URL);
 
 interface Props {
-  searchParams: { status?: Status; orderBy: keyof Issue };
+  searchParams: {
+    status?: Status;
+    orderBy: keyof Issue;
+    page: string;
+  };
 }
 
 const issuesPage = async ({ searchParams }: Props) => {
@@ -39,11 +44,22 @@ const issuesPage = async ({ searchParams }: Props) => {
   const orderBy = columns.map((column) => column.value).includes(params.orderBy)
     ? { [params.orderBy]: "asc" }
     : undefined;
+
+  const page = parseInt(params.page) || 1;
+  const pageSize = 10;
   const issues = await prisma.issue.findMany({
     where: {
       status,
     },
     orderBy,
+    skip: (page - 1) * pageSize,
+    take: pageSize,
+  });
+
+  const issueCount = await prisma.issue.count({
+    where: {
+      status,
+    },
   });
 
   // columns.map((column) => console.log(column.label));
@@ -97,6 +113,13 @@ const issuesPage = async ({ searchParams }: Props) => {
           ))}
         </Table.Body>
       </Table.Root>
+      <div className="mt-3">
+        <Pagination
+          pageSize={pageSize}
+          itemCount={issueCount}
+          currentPage={page}
+        />
+      </div>
     </Suspense>
   );
 };
