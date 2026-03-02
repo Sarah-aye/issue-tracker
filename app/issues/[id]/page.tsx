@@ -1,24 +1,21 @@
-import StatusIssueBadge from "@/app/components/statusIssueBadge";
+import authOptions from "@/app/auth/authOptions";
 import prisma from "@/prisma/client";
-import { Box, Button, Card, Flex, Grid, Heading, Text } from "@radix-ui/themes";
-import delay from "delay";
+import { Box, Flex, Grid } from "@radix-ui/themes";
+import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import ReactMarkdown from "react-markdown";
-import { Pencil2Icon } from "@radix-ui/react-icons";
-import Link from "next/link";
+import { cache, Suspense } from "react";
+import AsigneeSelect from "./AsigneeSelect";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
 import DeleteIssueButton from "./deleteIssueButton";
-import { getServerSession } from "next-auth";
-import authOptions from "@/app/auth/authOptions";
-import AsigneeSelect from "./AsigneeSelect";
-import { Props } from "recharts/types/shape/Dot";
-import { title } from "node:process";
 
 interface props {
   params: Promise<{ id: string }>;
 }
+
+const FetchIssue = cache((IssueId: number) =>
+  prisma.issue.findUnique({ where: { id: IssueId } }),
+);
 
 const IssueDetailPage = async ({ params }: props) => {
   // params in Next16 returns a promise and must be awaited separately. watch out for coming versions.
@@ -28,11 +25,7 @@ const IssueDetailPage = async ({ params }: props) => {
 
   if (isNaN(issueId)) notFound();
 
-  const issue = await prisma.issue.findUnique({
-    where: {
-      id: issueId,
-    },
-  });
+  const issue = await FetchIssue(issueId);
 
   if (!issue) notFound();
   // await delay(2000);
@@ -62,11 +55,7 @@ const IssueDetailPage = async ({ params }: props) => {
 export async function generateMetadata({ params }: props) {
   const { id } = await params;
 
-  const issue = await prisma.issue.findUnique({
-    where: {
-      id: parseInt(id),
-    },
-  });
+  const issue = await FetchIssue(parseInt(id));
 
   return {
     title: issue?.title,
