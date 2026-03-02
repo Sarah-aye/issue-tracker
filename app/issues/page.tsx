@@ -6,6 +6,7 @@ import IssuesActions from "./list/issuesActions";
 import Pagination from "../components/pagination";
 import IssueTable, { columnNames, IssueQuery } from "./list/IssueTable";
 import { Flex } from "@radix-ui/themes";
+import { Metadata } from "next";
 // console.log(process.env.DATABASE_URL);
 
 interface Props {
@@ -62,5 +63,10 @@ const issuesPage = async ({ searchParams }: Props) => {
   );
 };
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Issue-Tracker-Issues page",
+  description: "View all the project project issues",
+};
 
 export default issuesPage;

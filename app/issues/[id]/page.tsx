@@ -13,6 +13,8 @@ import DeleteIssueButton from "./deleteIssueButton";
 import { getServerSession } from "next-auth";
 import authOptions from "@/app/auth/authOptions";
 import AsigneeSelect from "./AsigneeSelect";
+import { Props } from "recharts/types/shape/Dot";
+import { title } from "node:process";
 
 interface props {
   params: Promise<{ id: string }>;
@@ -56,5 +58,20 @@ const IssueDetailPage = async ({ params }: props) => {
     </Grid>
   );
 };
+
+export async function generateMetadata({ params }: props) {
+  const { id } = await params;
+
+  const issue = await prisma.issue.findUnique({
+    where: {
+      id: parseInt(id),
+    },
+  });
+
+  return {
+    title: issue?.title,
+    description: "description for" + issue!.id,
+  };
+}
 
 export default IssueDetailPage;
